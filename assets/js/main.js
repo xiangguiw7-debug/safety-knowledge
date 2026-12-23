@@ -77,30 +77,26 @@ function siteVersion() {
   return t ? t[1] : "";
 }
 function clearSiteCacheThenReload() {
-  var finished = false;
   function finish() {
-    if (finished) return;
-    finished = true;
-    var base = location.href.split("#")[0].split("?")[0];
-    location.replace(base + "?fresh=" + Date.now());
+    var next = new URL(location.href);
+    next.searchParams.set("fresh", Date.now());
+    location.replace(next.href);
   }
-  // 兜底：清缓存 API 在个别情况下会慢或挂住（例如 SW 正在安装、Cache Storage 被占用），
-  // 1.2 秒内无论如何都要重载，避免“点了没反应”。
-  setTimeout(finish, 1200);
-  try {
-    if (window.caches && caches.keys) {
-      caches.keys().then(function (keys) {
-        return Promise.all(keys.map(function (k) { return caches.delete(k); }));
-      }).then(finish, finish);
-    } else { finish(); }
-  } catch (e) { finish(); }
-  try {
-    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
-      navigator.serviceWorker.getRegistrations().then(function (rs) {
-        return Promise.all(rs.map(function (r) { return r.unregister(); }));
-      }).then(finish, finish);
-    } else { finish(); }
-  } catch (e) { finish(); }
+  var tasks = [];
+  if (window.caches) tasks.push(caches.keys().then(function (keys) {
+    return Promise.all(keys.filter(function (key) {
+      return key.indexOf("safety-reliability-") === 0;
+    }).map(function (key) { return caches.delete(key); }));
+  }));
+  if (navigator.serviceWorker) tasks.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
+    return Promise.all(regs.filter(function (reg) {
+      return location.href.indexOf(reg.scope) === 0;
+    }).map(function (reg) { return reg.unregister(); }));
+  }));
+  var done = false;
+  function reload() { if (!done) { done = true; finish(); } }
+  setTimeout(reload, 2000);
+  Promise.allSettled(tasks).then(reload, reload);
 }
 function showUpdateBar(text) {
   if (updateBarShown || document.getElementById("updateBar")) return;
