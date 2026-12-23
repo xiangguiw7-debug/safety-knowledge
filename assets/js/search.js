@@ -19,33 +19,33 @@ var SEARCH_INDEX = [
   { t: "针焰施加时间速查（工具）", d: "按部件类型建议 5/10/20/30s 施加时间", u: "pages/tools.html#tool-needle-flame", k: "针焰 工具 施加时间 速查" },
   { t: "灼热丝试验（知识卡）", d: "GWFI/GWIT、0.8–1.2N、30s 完整参数", u: "pages/knowledge.html#glowwire-detail", k: "灼热丝 知识卡 GWT GWFI GWIT 60695-2-11" },
   { t: "球压试验温度速查（工具）", d: "75/125°C 档位速查", u: "pages/tools.html#tool-ball-pressure", k: "球压 工具 温度 速查" },
-  { t: "防火试验三件套", d: "灼热丝/针焰/球压的原理与分工", u: "pages/knowledge.html#firetests", k: "防火 试验 灼热丝 针焰 球压 GWFI GWIT" },
+  { t: "防火试验三件套", d: "灼热丝/针焰/球压的原理与分工", u: "pages/knowledge-detail.html?id=firetests", k: "防火 试验 灼热丝 针焰 球压 GWFI GWIT" },
   { t: "电池能量计算", d: "Wh=V×Ah 与运输/法规提示", u: "pages/tools.html", k: "电池 能量 Wh 容量 电压" },
   { t: "环境试验参数速查", d: "湿热/温循/高温/盐雾典型值", u: "pages/tools.html", k: "环境 试验 湿热 温循 盐雾 参数" },
   { t: "工具地图", d: "17 个计算工具分组导航与最近使用", u: "pages/tools.html", k: "工具 地图 分组 最近 使用 导航" },
   { t: "答题测验", d: "158 题精选 + 自动生成题库，按模块即时切换", u: "pages/quiz.html", k: "测验 quiz 自测 题目" },
   { t: "标准结构导读", d: "IEC 标准怎么读：范围、定义、条款、附录", u: "pages/knowledge.html#stdguide", k: "标准 结构 导读 IEC 条款 附录" },
-  { t: "防触电的通用逻辑", d: "SELV、绝缘分级、距离、保护元件、外壳五道防线", u: "pages/knowledge.html#protection", k: "防触电 电击 防线 SELV I类 II类 III类" },
-  { t: "泄漏电流与接触电流", d: "概念、测量网络、Y 电容影响、限值差异", u: "pages/knowledge.html#leakage", k: "泄漏电流 接触电流 患者漏电流 60990 Y电容" },
+  { t: "防触电的通用逻辑", d: "SELV、绝缘分级、距离、保护元件、外壳五道防线", u: "pages/knowledge-detail.html?id=protection", k: "防触电 电击 防线 SELV I类 II类 III类" },
+  { t: "泄漏电流与接触电流", d: "概念、测量网络、Y 电容影响、限值差异", u: "pages/knowledge-detail.html?id=leakage", k: "泄漏电流 接触电流 患者漏电流 60990 Y电容" },
   { t: "泄漏电流深度页", d: "IEC 60990 测量网络、人体反应、产品限值", u: "pages/leakage.html", k: "泄漏 接触电流 60990 测量网络 限值 深度页" },
   { t: "接地与等电位深度页", d: "接地连续性、等电位、SPD 泄放路径", u: "pages/grounding.html", k: "接地 等电位 连续性 端子 SPD 深度页" },
   { t: "SELV 深度页", d: "SELV 成立条件、限值、隔离与验证", u: "pages/selv.html", k: "SELV TNV 隔离 限值 深度页" },
   { t: "绝缘配合深度页", d: "电压/污染/CTI/海拔如何决定爬电与间隙", u: "pages/insulation-coordination.html", k: "绝缘配合 爬电 间隙 60664 深度页" },
-  { t: "接地与等电位连接", d: "接地连续性、端子要求、浪涌泄放路径", u: "pages/knowledge.html#grounding", k: "接地 等电位 连续性 接地阻抗 PE" },
-  { t: "温升与材料耐热", d: "限值、热电偶/电阻法、球压与灼热丝", u: "pages/knowledge.html#temperature", k: "温升 发热 耐热 球压 灼热丝 降额 基准环境温度 40°C 25°C 换算" },
-  { t: "防火与阻燃材料", d: "UL94 V-0/5VA、灼热丝、外壳开孔", u: "pages/knowledge.html#flame", k: "防火 阻燃 UL94 V0 灼热丝 60695 外壳" },
-  { t: "电池保护与热失控", d: "过充/过放/短路/过温、UN 38.3、热扩散", u: "pages/knowledge.html#battery", k: "电池 锂电池 热失控 UN38.3 62133 31241 BMS" },
-  { t: "IP 防护等级", d: "防尘防水代码、IEC 60529 试验、户外产品", u: "pages/knowledge.html#ip", k: "IP 防护 防尘 防水 IP65 60529" },
+  { t: "接地与等电位连接", d: "接地连续性、端子要求、浪涌泄放路径", u: "pages/knowledge-detail.html?id=grounding", k: "接地 等电位 连续性 接地阻抗 PE" },
+  { t: "温升与材料耐热", d: "限值、热电偶/电阻法、球压与灼热丝", u: "pages/knowledge-detail.html?id=temperature", k: "温升 发热 耐热 球压 灼热丝 降额 基准环境温度 40°C 25°C 换算" },
+  { t: "防火与阻燃材料", d: "UL94 V-0/5VA、灼热丝、外壳开孔", u: "pages/knowledge-detail.html?id=flame", k: "防火 阻燃 UL94 V0 灼热丝 60695 外壳" },
+  { t: "电池保护与热失控", d: "过充/过放/短路/过温、UN 38.3、热扩散", u: "pages/knowledge-detail.html?id=battery", k: "电池 锂电池 热失控 UN38.3 62133 31241 BMS" },
+  { t: "IP 防护等级", d: "防尘防水代码、IEC 60529 试验、户外产品", u: "pages/knowledge-detail.html?id=ip", k: "IP 防护 防尘 防水 IP65 60529" },
   { t: "光生物安全", d: "RG0-RG3、蓝光危害、IEC 62471", u: "pages/knowledge.html#optical", k: "光生物 蓝光 紫外 62471 RG0 RG3 灯具" },
   { t: "生物相容性", d: "ISO 10993、接触分类、细胞毒性", u: "pages/knowledge.html#biocompat", k: "生物相容 10993 细胞毒性 致敏 医疗" },
   { t: "风险管理", d: "ISO 14971 流程、风险矩阵、残余风险", u: "pages/knowledge.html#risk", k: "风险管理 14971 医疗 风险矩阵 残余风险" },
   { t: "功能安全", d: "PL/SIL/ASIL、安全回路、诊断覆盖率", u: "pages/knowledge.html#functional", k: "功能安全 PL SIL ASIL 13849 26262 急停" },
   { t: "机械防护与安全联锁", d: "安全距离、防护罩、联锁、急停复位", u: "pages/knowledge.html#mechanical", k: "机械 防护 联锁 安全距离 急停 13857" },
   { t: "防爆", d: "危险区域、Ex 型式、温度组别、IEC 60079", u: "pages/knowledge.html#explosion", k: "防爆 危险区域 Ex 本安 隔爆 60079" },
-  { t: "SELV / TNV 与隔离", d: "安全特低电压、隔离变压器、PoE", u: "pages/knowledge.html#selv", k: "SELV TNV 特低电压 隔离 PoE 61140" },
-  { t: "共模与差模", d: "电流走向动画：线间干扰 vs 线地干扰", u: "pages/knowledge.html#dmcm", k: "共模 差模 common mode differential EMC X电容 Y电容" },
-  { t: "EMC 基础", d: "发射与抗扰、ESD/浪涌/EFT、与安规的交叉", u: "pages/knowledge.html#emc", k: "EMC 电磁兼容 发射 抗扰 ESD EFT 传导 辐射" },
-  { t: "谐波与电能质量", d: "IEC 61000-3-2 类别、PFC", u: "pages/knowledge.html#harmonic", k: "谐波 PFC 61000-3-2 电能质量 LED驱动" },
+  { t: "SELV / TNV 与隔离", d: "安全特低电压、隔离变压器、PoE", u: "pages/knowledge-detail.html?id=selv", k: "SELV TNV 特低电压 隔离 PoE 61140" },
+  { t: "共模与差模", d: "电流走向动画：线间干扰 vs 线地干扰", u: "pages/knowledge-detail.html?id=dmcm", k: "共模 差模 common mode differential EMC X电容 Y电容" },
+  { t: "EMC 基础", d: "发射与抗扰、ESD/浪涌/EFT、与安规的交叉", u: "pages/knowledge-detail.html?id=emc", k: "EMC 电磁兼容 发射 抗扰 ESD EFT 传导 辐射" },
+  { t: "谐波与电能质量", d: "IEC 61000-3-2 类别、PFC", u: "pages/knowledge-detail.html?id=harmonic", k: "谐波 PFC 61000-3-2 电能质量 LED驱动" },
   { t: "抛负载与车载瞬态", d: "ISO 16750/7637 脉冲、TVS 选型", u: "pages/knowledge.html#transient", k: "抛负载 load dump 车载 16750 7637 TVS 瞬态" },
   { t: "安规元件：保险丝与 X/Y 电容", d: "认证元件、失效模式、替换原则", u: "pages/knowledge.html#components", k: "保险丝 X电容 Y电容 60127 60384 安规电容" },
   { t: "软件安全与可用性", d: "IEC 62304 等级、追溯、62366 可用性", u: "pages/knowledge.html#software", k: "软件 62304 可用性 62366 医疗软件 追溯" },
@@ -55,7 +55,8 @@ var SEARCH_INDEX = [
   { t: "全球认证速查", d: "真实地图 + 国家/产品视图：CCC、CE、FCC、UL、PSE、KC、VDE 等", u: "pages/certification.html", k: "认证 CCC CE FCC UL PSE KC VDE EAC 出口 真实地图 地图 标记 离线世界地图" },
   { t: "学习地图", d: "按角色选择学习入口", u: "pages/learn.html", k: "学习 路径 地图 新人 工程师 出口" },
   { t: "参考中心", d: "行业/标准/电压/认证统一入口", u: "pages/refs.html", k: "参考 中心 出口合规 链路" },
-  { t: "CTI 与材料组", d: "漏电起痕指数、塑料与 PCB 板材（FR-4/无卤/高CTI/CEM/PI/铝基板）典型值、UL 黄卡与 PLC", u: "pages/knowledge.html#cti", k: "CTI 材料组 漏电起痕 60112 PC ABS PA66 PBT PMMA 黄卡 PLC PCB FR-4 无卤 高CTI 覆铜板 CEM 聚酰亚胺 铝基板 阻焊" },
+  { t: "欧盟新规时间表", d: "PPWR/ESPR/DPP/CRA/电池法规/机械法规/GPSR 生效时间与关键义务", u: "pages/regulations.html", k: "欧盟 新规 时间表 PPWR ESPR DPP CRA 电池法规 机械法规 GPSR 网络弹性 数字产品护照 生效 适用 包装 生态设计 出口 合规" },
+  { t: "CTI 与材料组", d: "漏电起痕指数、塑料与 PCB 板材（FR-4/无卤/高CTI/CEM/PI/铝基板）典型值、UL 黄卡与 PLC", u: "pages/knowledge-detail.html?id=cti", k: "CTI 材料组 漏电起痕 60112 PC ABS PA66 PBT PMMA 黄卡 PLC PCB FR-4 无卤 高CTI 覆铜板 CEM 聚酰亚胺 铝基板 阻焊" },
   { t: "材料数据库", d: "CTI/材料组/阻燃/RTI 查询、UL 黄卡指南、供应商清单", u: "pages/materials.html", k: "材料 数据库 CTI 黄卡 阻燃 V0 PC ABS PA66 PBT PMMA 供应商" },
   { t: "术语表", d: "CTI/MOPP/SELV/SPD/RoHS 等 45+ 术语速查", u: "pages/glossary.html", k: "术语 缩写 CTI MOPP SELV SPD RoHS REACH 词典 解释" },
   { t: "认证向导", d: "国家×产品一键生成电压/插头/认证/标准/测试清单", u: "pages/wizard.html", k: "认证 向导 出口 合规 国家 产品 电压 插头 清单" },
@@ -120,11 +121,11 @@ var SEARCH_INDEX = [
   { t: "过电压类别（OVC Ⅰ–Ⅳ）", d: "按安装位置分 OVC Ⅰ–Ⅳ：进线/固定/插头/SPD 后，决定冲击耐受与电气间隙查表档位", u: "pages/knowledge.html#ovc", k: "过电压类别 OVC 冲击耐受 安装位置 电气间隙 2500V 4000V 6000V" },
   { t: "额定电压 / 工作电压 / 系统电压", d: "三个电压怎么区分：额定标称、工作电压定爬电、系统电压定间隙，两条查表链别混", u: "pages/knowledge.html#working-voltage", k: "额定电压 工作电压 系统电压 爬电 间隙 电压区分" },
   { t: "防火设计与选材", d: "从起火链到结构落地：识别起火源、断起火链、选材（阻燃/灼热丝/球压联动）", u: "pages/knowledge.html#fire-design", k: "防火设计 起火链 选材 阻燃 V-0 灼热丝 结构" },
-  { t: "IK 抗冲击等级", d: "IK01–IK10 冲击能量对照：弹簧冲击锤/摆锤试验机、冲击点选择、试验后复测（IEC 62262）", u: "pages/knowledge.html#ik", k: "IK 抗冲击 冲击等级 IK08 IK10 弹簧锤 摆锤 62262 能量" },
-  { t: "环境与可靠性试验", d: "试验总览（低温/高温/温循/湿热/振动/冲击/盐雾/IP）、NSS/ASS/CASS 盐雾三类型、选型与复测规则", u: "pages/knowledge.html#environment", k: "环境试验 可靠性 湿热 温循 振动 盐雾 NSS ASS CASS 跌落 IK 复测" },
+  { t: "IK 抗冲击等级", d: "IK01–IK10 冲击能量对照：弹簧冲击锤/摆锤试验机、冲击点选择、试验后复测（IEC 62262）", u: "pages/knowledge-detail.html?id=ik", k: "IK 抗冲击 冲击等级 IK08 IK10 弹簧锤 摆锤 62262 能量" },
+  { t: "环境与可靠性试验", d: "试验总览（低温/高温/温循/湿热/振动/冲击/盐雾/IP）、NSS/ASS/CASS 盐雾三类型、选型与复测规则", u: "pages/knowledge-detail.html?id=environment", k: "环境试验 可靠性 湿热 温循 振动 盐雾 NSS ASS CASS 跌落 IK 复测" },
   { t: "自由跌落试验（Drop Test）", d: "高度按重量分档、面/棱/角跌落顺序、判定与复测（IEC 60068-2-31、60335 插脚器具 500mm 跌落、包装 ISTA/GB 4857.5）", u: "pages/knowledge.html#drop", k: "跌落 drop 自由跌落 高度 重量 分档 包装 ISTA 手持" },
   { t: "IP/IK 判定工具", d: "IP 防尘防水 + IK 抗冲击等级速查与判定（含 K 系列 IP69K）", u: "pages/tools.html#tool-ik", k: "IP IK 防护等级 判定 工具 IP69K" },
-  { t: "IP69K 高温高压防护（K 系列防水）", d: "IPX4K/6K/9K：加压摆管、高速水流、80°C 100bar 高温高压清洗（ISO 20653 / DIN 40050-9），食品/制药行业", u: "pages/knowledge.html#ip", k: "IP69K IPX9K IPX6K IPX4K 高温高压 清洗 食品 制药 ISO20653 DIN40050-9 防护等级" },
+  { t: "IP69K 高温高压防护（K 系列防水）", d: "IPX4K/6K/9K：加压摆管、高速水流、80°C 100bar 高温高压清洗（ISO 20653 / DIN 40050-9），食品/制药行业", u: "pages/knowledge-detail.html?id=ip", k: "IP69K IPX9K IPX6K IPX4K 高温高压 清洗 食品 制药 ISO20653 DIN40050-9 防护等级" },
   { t: "技术文件模板（CDF/DoC/铭牌）", d: "CDF 关键元器件清单可编辑（增删行/导出 CSV/自动保存）、CE DoC 符合性声明、铭牌实时预览、送样与技术文件包清单，可打印", u: "pages/templates.html", k: "模板 CDF DoC 符合性声明 铭牌 技术文件 送样 清单 打印 关键元器件 编辑" },
   /* ---- 测试 SOP（62 项，批量） ---- */
   { t: "测试中心（测试与 SOP 入口）", d: "测试中心：执行用 SOP、计划用可靠性中心、工具用计算器", u: "pages/testing.html", k: "测试中心 测试 SOP 入口" },
@@ -270,6 +271,15 @@ function runSearch() {
   if (!input || !box) return;
   var q = input.value.trim().toLowerCase();
   if (!q) { renderHistory(); return; }
+  var aliases = [
+    ["触电", "电击", "shock"], ["爬电", "creepage"], ["间隙", "clearance"],
+    ["耐压", "hipot"], ["温升", "temperature rise"], ["静电", "esd"],
+    ["浪涌", "surge"], ["阻燃", "flame"]
+  ];
+  var terms = [q];
+  aliases.forEach(function (group) {
+    if (group.indexOf(q) !== -1) terms = terms.concat(group);
+  });
   var hits = SEARCH_INDEX.map(function (item) {
     var t = (item.t || "").toLowerCase();
     var d = (item.d || "").toLowerCase();
@@ -280,6 +290,9 @@ function runSearch() {
     else if (t.indexOf(q) !== -1) score = 2;
     else if (d.indexOf(q) !== -1) score = 3;
     else if (k.indexOf(q) !== -1) score = 4;
+    if (score < 0 && terms.some(function (term) {
+      return t.indexOf(term) !== -1 || k.indexOf(term) !== -1;
+    })) score = 5;
     if (score < 0) return null;
     return { h: item, score: score };
   }).filter(Boolean)

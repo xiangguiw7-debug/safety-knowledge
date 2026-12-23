@@ -1,0 +1,32 @@
+.reading-layout { display:grid; grid-template-columns:200px minmax(0,1fr); gap:24px; align-items:start; }
+.reading-toc { position:sticky; top:80px; padding:14px; border:1px solid var(--border); border-radius:var(--radius); background:var(--card); }
+.reading-toc summary { font-weight:700; cursor:pointer; }
+.reading-toc nav { display:grid; gap:5px; margin-top:10px; }
+.reading-toc a { padding:5px 8px; border-radius:5px; text-decoration:none; font-size:14px; }
+.reading-toc a:hover, .reading-toc a:focus-visible { background:var(--accent-soft); }
+.reading-toc a[aria-current="location"] { background:var(--accent-soft); color:var(--accent); font-weight:600; }
+#kdContent { min-width:0; }
+#kdContent h2, #kdContent h3, #kdContent .card { scroll-margin-top:90px; }
+#kdContent p { max-width:75ch; }
+.table-wrap { overflow-x:auto; }
+.table-wrap thead th { position:sticky; top:0; background:var(--card-2); }
+.calc-layout > div { min-width:0; }
+.calc-layout .result-card { border-top:3px solid var(--accent); }
+.calc-layout > div:last-child { position:sticky; top:82px; }
+.calc-layout .result-card { background:var(--card); box-shadow:var(--shadow); }
+.reading-toc { max-height:calc(100vh - 100px); overflow:auto; }
+#kdContent > section.card { padding:clamp(18px,3vw,34px); box-shadow:var(--shadow); }
+#kdContent h2 { border-bottom:1px solid var(--border); padding-bottom:10px; }
+#kdContent .table-wrap { border:1px solid var(--border); border-radius:8px; }
+.reading-disclosure { margin:12px 0; border:1px solid var(--border); border-radius:8px; padding:10px 14px; }
+.reading-disclosure > summary { cursor:pointer; font-weight:600; color:var(--accent); }
+.reading-disclosure[open] > summary { margin-bottom:12px; }
+.reading-reference { color:var(--muted); font-size:13px; border-bottom:1px solid var(--border); padding-bottom:10px; }
+.reading-reference a { margin-left:6px; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+@media(max-width:800px) {
+  .calc-layout > div:last-child { position:static; }
+  .reading-layout { grid-template-columns:1fr; gap:12px; }
+  .reading-toc { position:static; }
+  .reading-toc details:not([open]) nav { display:none; }
+}

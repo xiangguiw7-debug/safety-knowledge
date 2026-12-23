@@ -215,6 +215,7 @@ function $(id) {
 }
 
 function fmt(val) {
+  if (!Number.isFinite(val)) return "—";
   return (Math.round(val * 100) / 100).toFixed(val >= 10 ? 1 : 2);
 }
 
@@ -251,17 +252,11 @@ function creepageValue(voltage, pollution, group) {
     var row = CREEPAGE_DATA[v][pollution];
     return pollution === 1 ? row.ALL : row[group];
   }
-  if (voltage <= VOLT_POINTS[0]) return at(VOLT_POINTS[0]);
-  if (voltage >= VOLT_POINTS[VOLT_POINTS.length - 1]) return at(VOLT_POINTS[VOLT_POINTS.length - 1]);
-  for (var i = 0; i < VOLT_POINTS.length - 1; i++) {
-    var a = VOLT_POINTS[i];
-    var b = VOLT_POINTS[i + 1];
-    if (voltage >= a && voltage <= b) {
-      var t = (voltage - a) / (b - a);
-      return at(a) + (at(b) - at(a)) * t;
-    }
+  if (!Number.isFinite(voltage) || voltage <= 0) return NaN;
+  for (var i = 0; i < VOLT_POINTS.length; i++) {
+    if (voltage <= VOLT_POINTS[i]) return at(VOLT_POINTS[i]);
   }
-  return at(250);
+  return NaN;
 }
 
 function currentState() {
@@ -333,11 +328,10 @@ function calcIEC60664(s) {
   var clearMult = ins === "functional" ? 0.8 : 1;
   // 本工具收录的是 PD1 / PD2 / PD3 三列；PD4 列未逐格核对，选 PD4 时按 PD3 显示并明确标注“不可直接使用”
   var pdUsed = pd >= 4 ? 3 : pd;
-  var creep = creepageValue(s.v, pdUsed, gp) * creepMult;
-  var clear = CLEARANCE_DATA[impulseUsed] * clearMult * altFactor;
+  var creep = pd >= 4 ? NaN : creepageValue(s.v, pdUsed, gp) * creepMult;
+  var clear = pd >= 4 ? NaN : CLEARANCE_DATA[impulseUsed] * clearMult * altFactor;
   var warn = "";
-  if (pd >= 4) warn = "🔴 污染等级 PD4：IEC 60664-1 的爬电距离表有 PD4 列，但本工具只逐格核对收录了 PD1 / PD2 / PD3，" +
-    "因此上面显示的是 <b>PD3 的数值（不是 PD4 要求）</b>——PD4 必须按标准原表取值，或先用密封 / 灌封 / 排液把绝缘处降到 PD3 及以下。";
+  if (pd >= 4) warn = "PD4 超出本工具支持范围，已停止计算。请按适用标准评估绝缘处的微环境。";
   if (s.v > 600) warn += (warn ? " " : "") + "工作电压超过 600V，超出本工具 IEC 60664-1 简化表的档位（50–600V），需按标准原表逐档取值。";
   if (s.alt > 2000) warn += (warn ? " " : "") + "海拔 " + s.alt + " m：电气间隙已乘修正系数 " + altFactor + "（爬电距离不修正）。";
   return {
@@ -830,6 +824,11 @@ function actualStatus(cr, cl, actual) {
 
 function updateStatus() {
   var res = currentCalc || { cr: 0, cl: 0 };
+  if (!Number.isFinite(res.cr) || !Number.isFinite(res.cl)) {
+    $("statusBox").className = "status-box";
+    $("statusBox").textContent = "当前条件超出支持范围，无法判定。";
+    return;
+  }
   var st = actualStatus(res.cr, res.cl, parseFloat($("actualInput").value));
   var box = $("statusBox");
   box.className = "status-box" + (st.cls ? " " + st.cls : "");

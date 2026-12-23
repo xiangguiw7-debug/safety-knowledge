@@ -1,0 +1,38 @@
+.classroom-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+  text-align: left;
+}
+.classroom-hero { padding: 48px 0; }
+.classroom-intro h1 { line-height: 1.25; margin: 8px 0 14px; }
+.classroom-intro .classroom-kicker { color: var(--accent); font-weight: 700; letter-spacing: .12em; font-size: 13px; margin: 0; }
+.classroom-intro .site-search { margin: 18px 0; max-width: 520px; }
+.classroom-figure { width: 100%; color: var(--fg); opacity: .88; }
+.classroom-hero { background: radial-gradient(ellipse at 85% 35%, var(--accent-soft), transparent 45%), var(--bg); border-bottom:1px solid var(--border); }
+.classroom-intro h1 { font-size:clamp(28px,3.5vw,46px); letter-spacing:-.035em; max-width:none; text-wrap:balance; }
+.classroom-intro > div > p:not(.classroom-kicker) { color:var(--muted); max-width:48ch; }
+.classroom-intro .site-search input { border-radius:10px; min-height:46px; }
+.classroom-intro .btn { margin:3px 3px 3px 0; }
+.resume-link { display:inline-block; margin-top:14px; padding:8px 12px; border-left:3px solid var(--accent); background:var(--card); border-radius:4px; text-decoration:none; }
+.classroom-figure { padding:14px; border:1px solid var(--border); border-radius:18px; background:var(--card); box-shadow:var(--shadow); }
+.split-card { box-shadow:var(--shadow); }
+.doc-body .section-title { letter-spacing:-.025em; }
+.home-secondary { margin:0 0 24px; padding:12px 16px; border:1px solid var(--border); border-radius:var(--radius); background:var(--card); }
+.home-secondary summary { cursor:pointer; font-weight:600; }
+.home-secondary:target, .home-secondary:focus-within { scroll-margin-top:85px; }
+#dashSec .card { border-left: 3px solid var(--accent); }
+.hazard-card { border-top: 3px solid var(--accent); }
+.hazard-card#shock { border-top-color: var(--hazard-1); }
+.hazard-card#energy { border-top-color: var(--hazard-2); }
+.hazard-card#fire { border-top-color: var(--hazard-3); }
+.hazard-card#thermal { border-top-color: var(--hazard-4); }
+.hazard-card#mech { border-top-color: var(--hazard-5); }
+.hazard-card#radiation { border-top-color: var(--hazard-6); }
+.hazard-card#chemical { border-top-color: var(--hazard-7); }
+@media (max-width: 760px) {
+  .classroom-intro { grid-template-columns: 1fr; gap: 16px; }
+  .classroom-hero { padding: 28px 0; }
+  .classroom-figure { max-width: 300px; justify-self: center; }
+}

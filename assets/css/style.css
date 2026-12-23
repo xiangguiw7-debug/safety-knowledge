@@ -1327,3 +1327,17 @@ html[data-theme="dark"] tbody tr:hover { background: rgba(192,83,76,0.12); }
   .dgm > svg, .dgm > figcaption { max-width: 100% !important; }
   .section-sub, .hint, .cite-note, .disclaimer, .peak-note { color: #444 !important; }
 }
+/* 阅读与小屏适配 */
+.responsive-table { max-width:100%; min-width:0; overflow-x:auto; }
+@media (max-width: 760px) {
+  main { min-width:0; }
+  main table { display:block; max-width:100%; overflow-x:auto; }
+  main pre, main code { overflow-wrap:anywhere; }
+  .page, .page-head { overflow-wrap:anywhere; }
+  .table-wrap { max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .card, .page-head, .container { min-width:0; }
+  .page-head h1, .section-title { overflow-wrap:anywhere; }
+  .btn { white-space:normal; }
+  .reading-toc { max-height:none; }
+  .kd-nav .btn { max-width:100%; }
+}

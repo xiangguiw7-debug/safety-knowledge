@@ -1,0 +1,10 @@
+.emc-classroom { border:1px solid var(--border); background:var(--card); border-radius:12px; padding:clamp(16px,3vw,28px); margin:0 0 26px; }
+.emc-classroom h2 { margin-top:0; }
+.emc-tabs, .emc-flow { display:flex; gap:10px; flex-wrap:wrap; }
+.emc-tabs button { font:inherit; cursor:pointer; padding:7px 14px; border:1px solid var(--border); border-radius:8px; color:var(--fg); background:var(--card-2); }
+.emc-tabs button[aria-pressed="true"] { color:var(--accent); border-color:var(--accent); background:var(--accent-soft); }
+.emc-flow { margin:18px 0; align-items:stretch; }
+.emc-flow > div { flex:1 1 130px; min-width:0; padding:16px; background:var(--card-2); border:1px solid var(--border); border-top:3px solid var(--accent); border-radius:8px; }
+.emc-flow small, .emc-flow strong { display:block; }
+.emc-flow small { color:var(--muted); margin-bottom:5px; }
+.emc-explanation { border-left:3px solid var(--accent); padding-left:12px; }

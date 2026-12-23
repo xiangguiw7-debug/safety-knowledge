@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#9e2b25">
-  <meta name="site-version" content="1.4.6">
+  <meta name="site-version" content="1.4.7">
   <title>学习资源中心 - 安规与可靠性知识课堂</title>
   <meta name="description" content="安规学习资源中心：七大因素深度页、工程专题、案例与问答、工具速查。">
   <link rel="apple-touch-icon" href="../assets/icons/logo.png">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" href="../assets/icons/logo.png">
-  <link rel="stylesheet" href="../assets/css/style.css?v=1.4.6">
+  <link rel="stylesheet" href="../assets/css/style.css?v=1.4.7">
 
   <script>try{var t=localStorage.getItem("angui-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}}catch(e){}</script>
+  <link rel="stylesheet" href="../assets/css/topic-reading.css?v=1.4.7">
 </head>
 <body>
   <header class="site-header">
@@ -37,6 +38,7 @@
       <p class="crumb"><a href="../index.html">首页</a> / 学习资源中心</p>
       <h1>学习资源中心</h1>
       <p class="lead">深度页、工程专题、案例、问答与速查工具都在这里。</p>
+      <p><a class="btn btn-primary" href="./learning-paths.html">按主题学习</a> <a class="btn" href="./knowledge.html">知识卡片库</a> <a class="btn" href="./tools.html">计算与速查</a></p>
     </div>
 
     <section>
@@ -62,6 +64,7 @@
     <section>
       <h2>🛠️ 工程专题</h2>
       <div class="grid grid-4">
+        <a class="card" href="./emc.html"><h3>📡 EMC 系统课程</h3><p>与「学习」入口相同，包含发射、抗扰及图文交互。</p></a>
         <a class="card" href="./pcb-guidelines.html"><h3>🖥️ PCB 安规设计</h3><p>间距落地、开槽、布局评审。</p></a>
         <a class="card" href="./components.html"><h3>🔩 元器件安全</h3><p>保险丝、X/Y、变压器、连接器。</p></a>
         <a class="card" href="./environment-tests.html"><h3>🌦️ 环境与可靠性</h3><p>湿热、温循、振动、盐雾。</p></a>
@@ -91,6 +94,7 @@
         <a class="card" href="./erp.html"><h3>🔌 ErP 能效指令</h3><p>CE 三张入场券 + 灯具实操 + ESPR 前瞻。</p></a>
         <a class="card" href="./templates.html"><h3>📄 技术文件模板</h3><p>CDF 可编辑 / DoC / 铭牌，可打印。</p></a>
         <a class="card" href="./ppwr.html"><h3>📦 PPWR 知识库</h3><p>欧盟包装法规（EU 2025/40）完整实操。</p></a>
+        <a class="card" href="./regulations.html"><h3>📅 欧盟新规时间表</h3><p>PPWR/ESPR/CRA/电池/机械/GPSR 生效与义务速查。</p></a>
         <a class="card" href="./certification.html"><h3>🗺️ 全球认证速查</h3><p>强制 vs 市场要求、认证向导入口。</p></a>
       </div>
     </section>
@@ -129,16 +133,16 @@
   <p class="cite-note">本站教学值依据 IEC 标准体系整理，引用与核对状态见<a href="./verification.html">数值核对表</a>；发现错误欢迎<a href="./feedback.html">反馈</a>。</p>
   <footer class="site-footer">
     <div class="container">
-      <p>安规与可靠性知识课堂 · 教学演示站点 · 版本 v1.4.6 · <a href="./changelog.html">更新日志</a> · 内容核对 2026-09 · <span data-year>2026</span> · <a href="./feedback.html">纠错反馈</a> · <a href="./data.html">数据备份</a> · <a href="../en/index.html">EN</a></p>
+      <p>安规与可靠性知识课堂 · 教学演示站点 · 版本 v1.4.7 · <a href="./changelog.html">更新日志</a> · 内容核对 2026-12 · <span data-year>2026</span> · <a href="./feedback.html">纠错反馈</a> · <a href="./data.html">数据备份</a> · <a href="../en/index.html">EN</a></p>
       <p class="disclaimer">本站所有数值与表格均为简化教学参考，正式产品设计、测试与认证请以最新版标准原文为准。</p>
     </div>
   </footer>
 
-  <script src="../assets/js/theme.js?v=1.4.6"></script>
-  <script src="../assets/js/main.js?v=1.4.6"></script>
-  <script src="../assets/js/glossary-tip.js?v=1.4.6"></script>
-  <script src="../assets/js/ux.js?v=1.4.6"></script>
-  <script src="../assets/js/sitemap.js?v=1.4.6"></script>
+  <script src="../assets/js/theme.js?v=1.4.7"></script>
+  <script src="../assets/js/main.js?v=1.4.7"></script>
+  <script src="../assets/js/glossary-tip.js?v=1.4.7"></script>
+  <script src="../assets/js/ux.js?v=1.4.7"></script>
+  <script src="../assets/js/sitemap.js?v=1.4.7"></script>
   <script>
     (function () {
       "use strict";
@@ -171,7 +175,8 @@
   <a href="./quiz.html">✅<span>测验</span></a>
     <a href="./search.html">🔍<span>搜索</span></a>
 </nav>
-  <script src="../assets/js/nav.js?v=1.4.6"></script>
-  <script src="../assets/js/breadcrumb.js?v=1.4.6"></script>
+  <script src="../assets/js/nav.js?v=1.4.7"></script>
+  <script src="../assets/js/breadcrumb.js?v=1.4.7"></script>
+  <script src="../assets/js/topic-reading.js?v=1.4.7"></script>
 </body>
 </html>

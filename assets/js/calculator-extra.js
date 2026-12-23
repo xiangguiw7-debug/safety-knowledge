@@ -226,14 +226,9 @@ function reverseCreepage(d, pd, gp, ins) {
   var maxV = creepageValue(pts[pts.length - 1], pd, gp) * mult;
   if (d < minV) return { v: null, msg: "距离不足：连 " + pts[0] + "V 档（" + fmt(minV) + " mm）都不满足。" };
   if (d >= maxV) return { v: pts[pts.length - 1], msg: "已达到教学表上限 " + pts[pts.length - 1] + "V 档（" + fmt(maxV) + " mm）。" };
-  for (var i = 0; i < pts.length - 1; i++) {
-    var a = pts[i], b = pts[i + 1];
-    var da = creepageValue(a, pd, gp) * mult;
-    var db = creepageValue(b, pd, gp) * mult;
-    if (d >= da && d <= db) {
-      var t = (d - da) / (db - da);
-      var v = a + (b - a) * t;
-      return { v: Math.round(v / 5) * 5, msg: "按相邻档位线性插值反查（教学简化）。" };
+  for (var i = pts.length - 1; i >= 0; i--) {
+    if (creepageValue(pts[i], pd, gp) * mult <= d) {
+      return { v: pts[i], msg: "按已收录档位反查，不做线性插值。" };
     }
   }
   return { v: null, msg: "无法反查，请检查输入。" };
@@ -469,12 +464,17 @@ function updateInsulChecklist() {
 
 // ===== 泄漏电流：正算 + Y 电容反算 =====
 function updateLeakage() {
+  if (["lkCap", "lkV", "lkF"].some(function (id) { return $(id).value.trim() === "" || !Number.isFinite(Number($(id).value)) || Number($(id).value) <= 0; })) {
+    $("lkResult").textContent = "—";
+    $("lkNote").textContent = "请输入大于零的电容、电压和频率。";
+    return;
+  }
   var cap = Number($("lkCap").value) || 0;
   var v = Number($("lkV").value) || 0;
   var f = Number($("lkF").value) || 0;
   var iMa = 2 * Math.PI * f * (cap * 1e-12) * v * 1000;
   $("lkResult").textContent = iMa.toFixed(iMa >= 10 ? 1 : 2);
-  var lkWarn = iMa > 3.5 ? " ⚠ 已超 3.5mA 量级（常见异常/Ⅰ类固定式上限），正式按标准核对。" : (iMa > 0.5 ? " ⚠ 已超 0.5mA 量级（常见正常条件上限），正式按标准核对。" : "");
+  var lkWarn = "";
   $("lkNote").textContent = cap + " pF × " + v + " V × " + f + " Hz → 对地电流 ≈ " + iMa.toFixed(2) + " mA。教学估算（I = 2πfCV）；正式限值按 IEC 60990 与产品标准。" + lkWarn;
 }
 
@@ -490,6 +490,12 @@ function updateYCap() {
 // ===== 温升估算 =====
 function updateThermal() {
   var mode = $("thMode").value;
+  var required = ["thP", "thBase", mode === "rth" ? "thRth" : "thArea"];
+  if (required.some(function (id) { return $(id).value.trim() === "" || !Number.isFinite(Number($(id).value)); }) || Number($("thP").value) < 0 || Number($(mode === "rth" ? "thRth" : "thArea").value) <= 0) {
+    $("thResult").textContent = "—";
+    $("thNote").textContent = "请输入有效功耗、环境温度及大于零的热阻或面积。";
+    return;
+  }
   var p = Number($("thP").value) || 0;
   var dT = 0;
   if (mode === "rth") {
@@ -501,7 +507,7 @@ function updateThermal() {
     dT = area > 0 ? p / (h * area) : 0;
   }
   $("thResult").textContent = dT.toFixed(1);
-  var thBase = Number($("thBase").value) || 25;
+  var thBase = Number($("thBase").value);
   var thWarn = dT > 60 ? " ⚠ 已超 60K，多数产品标准会判不合格，正式按条款核对。" : (dT > 40 ? " ⚠ 超过 40K 常见限值量级，正式按标准核对。" : "");
   $("thNote").textContent = (mode === "rth"
     ? "ΔT = P × Rth = " + p + " W × " + (Number($("thRth").value) || 0) + " K/W = " + dT.toFixed(1) + " K。"
@@ -709,6 +715,11 @@ function updateBattery() {
 
 // ===== 放电时间 + 预设 =====
 function updateDischarge() {
+  if (["dcV0", "dcC", "dcR"].some(function (id) { return $(id).value.trim() === "" || !Number.isFinite(Number($(id).value)) || Number($(id).value) <= 0; })) {
+    ["dcTau", "dcT60", "dcT30"].forEach(function (id) { $(id).textContent = "—"; });
+    $("dcNote").textContent = "请输入大于零的初始电压、电容和电阻。";
+    return;
+  }
   var v0 = Number($("dcV0").value) || 0;
   var c = Number($("dcC").value) || 0;
   var r = Number($("dcR").value) || 0;
@@ -907,7 +918,7 @@ function exportReport() {
   var actual = $("actualInput") ? $("actualInput").value : "";
   var html = "<!doctype html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><title>安规计算报告</title><style>body{font-family:-apple-system,'PingFang SC',sans-serif;padding:36px;color:#1d1d1f}h1{font-size:22px}.muted{color:#86868b}table{border-collapse:collapse;width:100%;margin-top:12px}td,th{border:1px solid #d9d9d9;padding:8px 10px;text-align:left;font-size:14px}</style></head><body>" +
     "<h1>安规计算报告（教学参考）</h1>" +
-    "<p class=\"muted\">生成时间：" + new Date().toLocaleString() + " · 安规知识课堂 v1.4.6</p>" +
+    "<p class=\"muted\">生成时间：" + new Date().toLocaleString() + " · 安规知识课堂 v1.4.7</p>" +
     "<table><tr><th>条件</th><td>" + spacingConditionText(s) + "</td></tr>" +
     "<tr><th>爬电距离</th><td>≥ " + $("crValue").textContent + " mm</td></tr>" +
     "<tr><th>电气间隙</th><td>≥ " + $("clValue").textContent + " mm</td></tr>" +

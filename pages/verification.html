@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#9e2b25">
-  <meta name="site-version" content="1.4.6">
+  <meta name="site-version" content="1.4.7">
   <title>数值核对表 - 安规与可靠性知识课堂</title>
   <meta name="description" content="全站教学数值的来源、可信度分级与建议核对的标准版本追踪表。">
   <link rel="apple-touch-icon" href="../assets/icons/logo.png">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" href="../assets/icons/logo.png">
-  <link rel="stylesheet" href="../assets/css/style.css?v=1.4.6">
+  <link rel="stylesheet" href="../assets/css/style.css?v=1.4.7">
 
   <script>try{var t=localStorage.getItem("angui-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}}catch(e){}</script>
+  <link rel="stylesheet" href="../assets/css/topic-reading.css?v=1.4.7">
 </head>
 <body>
   <header class="site-header">
@@ -36,13 +37,26 @@
     <div class="page-head">
       <p class="crumb"><a href="../index.html">首页</a> / <a href="./resources.html">资源</a> / 数值核对表</p>
       <h1>数值核对表</h1>
-      <p class="lead">全站每个教学数值的“来源、可信度、建议核对标准版本、上次核对日期”都记录在这里，方便定期复核。</p>
+      <p class="lead">本表汇总部分教学数值及待复核的标准依据。目录信息核对不代表已核对标准全文或表值。</p>
     </div>
 
     <div class="callout callout-info">
-      <strong>可信度三档</strong>
-      <p>🟢 教学参考值（理解数量级）· 🟡 示例值（常见做法，需核对版本）· 🔴 必须查标准原文（认证依据）。</p>
+      <strong>核对状态说明</strong>
+      <p>表内颜色为原有教学分级，尚未完成逐条原文复核。涉及标准限值、表值和认证判定时，请查阅适用版本原文及产品专用标准。</p>
     </div>
+
+    <section class="card">
+      <h2>标准版本核对清单</h2>
+      <p>已核对官方目录，以下表值仍待原文核验。</p>
+      <ul>
+        <li><a href="https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=182A0CBC8B22A236FA79FF04D16D19A2">GB/T 16935.1-2023</a> · 绝缘配合，重点复核距离与海拔修正。</li>
+        <li><a href="https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=8679163CAC2573833D45CD5388CDA153">GB/T 7000.1-2023</a> · 灯具，修改采用 IEC 60598-1:2020。</li>
+        <li><a href="https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=74E8A9884B75808BF9369E2E25196F53">GB 9706.1-2020</a> · 医用电气设备，需结合适用并列及专用标准。</li>
+        <li><a href="https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=599CF7EBF5F1D87E8C40C84FFDFE8D98">GB/T 4706.1-2024</a> · 家电通用要求，目录列有第1号修改单。</li>
+        <li><a href="https://webstore.iec.ch/en/publication/107319">IEC 60664-1:2020+AMD1:2025</a> · 国际版，重点复核海拔修正。</li>
+        <li><a href="https://webstore.iec.ch/en/publication/66620">IEC 60598-1:2024</a> · 国际灯具版，章节结构已调整。</li>
+      </ul>
+    </section>
 
     <div class="table-wrap">
       <table>
@@ -52,7 +66,7 @@
         <tbody>
           <tr><td>爬电距离简化表（50–600V）</td><td>IEC 60664-1 查表逻辑教学简化（现仅用于“反查”模式）</td><td>🟢</td><td>IEC 60664-1 最新版</td><td>2026-08</td></tr>
           <tr><td>电气间隙简化表</td><td>IEC 60664-1 逻辑（现仅用于“反查”模式）</td><td>🟢</td><td>IEC 60664-1 最新版</td><td>2026-08</td></tr>
-          <tr><td><b>灯具爬电 / 间隙表（表11.1 · 附录 U 表 U.1 · 表11.2）</b></td><td>GB 7000.1 / IEC 60598-1 第 11 章表格：表11.1（过电压类别 Ⅱ）／附录 U 表 U.1（过电压类别 Ⅲ）／表11.2（额定脉冲电压 → 最小电气间隙）</td><td>🟡</td><td>IEC 60598-1:2014 第 11 章原文表格（数据已按原文逐格复核，附加绝缘爬电列 = 基本绝缘；加强绝缘为单独列）</td><td>2026-09</td></tr>
+          <tr><td><b>灯具爬电 / 间隙表（旧版表号）</b></td><td>现有代码中的教学表，版本适用性待确认</td><td>待核验</td><td>GB/T 7000.1-2023 与 IEC 60598-1:2024 分别核对原文，章节结构可能不同</td><td>未完成原文核对</td></tr>
           <tr><td><b>医疗爬电 / 间隙表（表11 / 表12）</b></td><td>GB 9706.1 / IEC 60601-1 8.7.3（≤250V、污染等级 2、材料组 Ⅲb）</td><td>🟡</td><td>GB 9706.1-2020 表11 / 表12 / 表13–16 原文</td><td>2026-08</td></tr>
           <tr><td>海拔修正系数</td><td>IEC 60664-1 附录</td><td>🟢</td><td>IEC 60664-1 最新版</td><td>2026-08</td></tr>
           <tr><td>过电压类别 → 冲击耐受</td><td>IEC 60664-1</td><td>🟢</td><td>IEC 60664-1</td><td>2026-08</td></tr>
@@ -90,17 +104,17 @@
   <p class="cite-note">本站教学值依据 IEC 标准体系整理，引用与核对状态见<a href="./verification.html">数值核对表</a>；发现错误欢迎<a href="./feedback.html">反馈</a>。</p>
   <footer class="site-footer">
     <div class="container">
-      <p>安规与可靠性知识课堂 · 教学演示站点 · 版本 v1.4.6 · <a href="./changelog.html">更新日志</a> · 内容核对 2026-09 · <span data-year>2026</span> · <a href="./feedback.html">纠错反馈</a> · <a href="./data.html">数据备份</a> · <a href="../en/index.html">EN</a></p>
+      <p>安规与可靠性知识课堂 · 教学演示站点 · 版本 v1.4.7 · <a href="./changelog.html">更新日志</a> · 内容核对 2026-12 · <span data-year>2026</span> · <a href="./feedback.html">纠错反馈</a> · <a href="./data.html">数据备份</a> · <a href="../en/index.html">EN</a></p>
       <p class="disclaimer">本站所有数值与表格均为简化教学参考，正式产品设计、测试与认证请以最新版标准原文为准。</p>
     </div>
   </footer>
 
-  <script src="../assets/js/theme.js?v=1.4.6"></script>
-  <script src="../assets/js/theme.js?v=1.4.6"></script>
-  <script src="../assets/js/main.js?v=1.4.6"></script>
-  <script src="../assets/js/glossary-tip.js?v=1.4.6"></script>
-  <script src="../assets/js/glossary-tip.js?v=1.4.6"></script>
-  <script src="../assets/js/ux.js?v=1.4.6"></script>
+  <script src="../assets/js/theme.js?v=1.4.7"></script>
+  <script src="../assets/js/theme.js?v=1.4.7"></script>
+  <script src="../assets/js/main.js?v=1.4.7"></script>
+  <script src="../assets/js/glossary-tip.js?v=1.4.7"></script>
+  <script src="../assets/js/glossary-tip.js?v=1.4.7"></script>
+  <script src="../assets/js/ux.js?v=1.4.7"></script>
 <nav class="bottom-nav" aria-label="底部导航">
   <a href="../index.html">🏠<span>首页</span></a>
   <a href="./learn.html">📚<span>学习</span></a>
@@ -110,7 +124,8 @@
   <a href="./quiz.html">✅<span>测验</span></a>
     <a href="./search.html">🔍<span>搜索</span></a>
 </nav>
-  <script src="../assets/js/nav.js?v=1.4.6"></script>
-  <script src="../assets/js/breadcrumb.js?v=1.4.6"></script>
+  <script src="../assets/js/nav.js?v=1.4.7"></script>
+  <script src="../assets/js/breadcrumb.js?v=1.4.7"></script>
+  <script src="../assets/js/topic-reading.js?v=1.4.7"></script>
 </body>
 </html>

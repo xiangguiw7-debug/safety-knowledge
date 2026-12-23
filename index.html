@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#9e2b25">
-  <meta name="site-version" content="1.4.6">
+  <meta name="site-version" content="1.4.7">
   <title>安规与可靠性知识课堂 - 七大安全因素 · 安全/EMC/环保认证 · 测试与可靠性</title>
   <meta name="description" content="以防电击、能量危险、防火、热量、机械、辐射、化学七大安全因素为骨架的安规教学网站，覆盖安全、EMC、环保认证，并提供测试 SOP、可靠性测试计划与测试设备清单。">
   <meta property="og:type" content="website">
@@ -16,8 +16,9 @@
   <link rel="apple-touch-icon" href="./assets/icons/logo.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./assets/icons/logo.png">
-  <link rel="stylesheet" href="./assets/css/style.css?v=1.4.6">
-  <link rel="stylesheet" href="./assets/css/search.css?v=1.4.6">
+  <link rel="stylesheet" href="./assets/css/style.css?v=1.4.7">
+  <link rel="stylesheet" href="./assets/css/search.css?v=1.4.7">
+  <link rel="stylesheet" href="./assets/css/classroom.css?v=1.4.7">
   <style>
     /* ===== 首页：档案式"左侧目录 + 右侧内容"布局 ===== */
     .archive-layout { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 44px; align-items: start; margin-top: 36px; }
@@ -95,18 +96,37 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container" style="text-align:center">
-        <h1>按危害学安规，按标准做测试，按行业看可靠性</h1>
-        <p>七大安全因素 + 三类认证 + 测试与可靠性体系，把电气间隙、爬电距离、耐压、浪涌、可靠性试验这些"手段"放回它们该在的位置。</p>
-        <div class="site-search">
-          <input type="search" id="siteSearch" placeholder="搜索全站：爬电、浪涌、MOPP、CCC、污染等级…" aria-label="站内搜索">
-          <div id="searchResults" class="search-results" hidden></div>
+    <section class="hero classroom-hero">
+      <div class="container classroom-intro">
+        <div>
+          <p class="classroom-kicker">安规与可靠性知识课堂</p>
+          <h1>安规工程学习与实践</h1>
+          <p>查知识、用工具、学测试，轻松理解产品安全与认证。</p>
+          <div class="site-search">
+            <input type="search" id="siteSearch" placeholder="搜索全站：爬电、浪涌、MOPP、CCC、污染等级…" aria-label="站内搜索">
+            <div id="searchResults" class="search-results" hidden></div>
+          </div>
+          <div id="resumeLesson" hidden></div>
+          <a class="btn btn-primary" href="./pages/learn.html">开始学习</a>
+          <a class="btn" href="./pages/knowledge.html">查找知识</a>
+          <a class="btn" href="./pages/tools.html">工程工具</a>
         </div>
-        <a class="btn btn-primary" href="./pages/learn.html">🎓 开始学习</a>
-        <a class="btn" href="./pages/tools.html">🧮 计算与速查工具</a>
+        <svg class="classroom-figure" viewBox="0 0 420 280" role="img" aria-label="工程知识示意图，连接安全因素、测试与认证">
+          <defs><pattern id="draft-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="currentColor" opacity=".13"/></pattern></defs>
+          <rect width="420" height="280" rx="18" fill="url(#draft-grid)"/>
+          <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+            <path d="M95 104L218 42 329 98 205 163Z M95 104v69l110 62 124-65V98 M205 163v72"/>
+            <path d="M112 101l105-51 95 48-107 55Z M122 113v50l67 39v-50 M220 169l92-48v38l-92 49"/>
+            <path d="M145 101l71-35 65 33-74 38Z M164 102l52-25 46 23-55 27Z"/>
+            <path d="M43 62h58l39 29 M330 128h49v-27 M209 235v22h80" stroke-dasharray="4 4"/>
+            <circle cx="140" cy="91" r="4" fill="#b3453f" stroke="none"/>
+            <circle cx="330" cy="128" r="4" fill="#b3453f" stroke="none"/>
+          </g>
+          <g fill="currentColor" font-size="13" font-family="sans-serif"><text x="43" y="54">安全因素</text><text x="353" y="94">测试</text><text x="296" y="261">认证</text></g>
+        </svg>
       </div>
     </section>
+
 
     <section class="container" id="dashSec" style="padding:14px 0 0">
       <div class="card" id="dashCard" hidden style="padding:16px 20px">
@@ -116,8 +136,7 @@
         <p style="margin-top:12px">
           <a class="btn" href="./pages/learn.html">📚 继续学习</a>
           <a class="btn" href="./pages/quiz.html">✅ 去答题</a>
-          <a class="btn" href="./pages/quiz.html">🧠 费曼复习（测验页切模式）</a>
-          <a class="btn" href="./pages/data.html">💾 数据备份</a>
+          <a class="btn" href="./pages/data.html">数据备份</a>
         </p>
       </div>
     </section>
@@ -135,11 +154,13 @@
           <a class="toc-link sub" href="#mech">⚙️ 机械危险</a>
           <a class="toc-link sub" href="#radiation">☢️ 辐射危险</a>
           <a class="toc-link sub" href="#chemical">🧪 化学危险</a>
-          <a class="toc-link" href="#sec-quick"><span>02</span> 快速入口</a>
+          <a class="toc-link" href="#sec-quick"><span>02</span> 专题与资源</a>
         </nav>
       </aside>
 
       <div class="doc-body">
+        <details class="home-secondary" id="homeSecondary">
+        <summary>学习与自测说明</summary>
         <section id="toc-guide">
           <h2 class="section-title">入门引导</h2>
           <p class="section-sub">按你的目标选择入口：先建框架、直接查、还是自测检验。</p>
@@ -162,6 +183,7 @@
           </div>
         </section>
 
+        </details>
         <section id="sec-hazards">
           <h2 class="section-title">七大安全因素</h2>
           <p class="section-sub">每一个因素回答三件事：危险是什么、怎么防护、靠什么认证。点一张卡片进入对应模块。</p>
@@ -246,7 +268,8 @@
         </section>
 
         <section id="sec-quick">
-          <h2 class="section-title">快速入口</h2>
+          <details class="home-secondary"><summary>专题与资源</summary>
+          <h2 class="section-title">专题与资源</h2>
           <p class="section-sub">认证、测试、资源一页直达。</p>
           <div class="grid grid-4">
             <article class="card"><h3>🛡️ 安全认证</h3><p>CCC、CE-LVD、UL、PSE、KC、BIS、SASO、CB 等。</p><p><a class="btn" href="./pages/certification.html">查认证要求</a></p></article>
@@ -259,6 +282,7 @@
             <article class="card"><h3>📚 术语表</h3><p>安规、EMC、环保与可靠性高频术语速查。</p><p><a class="btn" href="./pages/glossary.html">查术语</a></p></article>
             <article class="card"><h3>🧪 材料库</h3><p>塑料阻燃、CTI、RTI、球压等材料参数对照。</p><p><a class="btn" href="./pages/materials.html">查材料</a></p></article>
           </div>
+          </details>
         </section>
       </div>
     </div>
@@ -268,7 +292,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>安规与可靠性知识课堂 · 教学演示站点 · 版本 v1.4.6 · <a href="./pages/changelog.html">更新日志</a> · 内容核对 2026-09 · <span data-year>2026</span> · <a href="./pages/feedback.html">纠错反馈</a> · <a href="./pages/data.html">数据备份</a> · <a href="./en/index.html">EN</a></p>
+      <p>安规与可靠性知识课堂 · 教学演示站点 · 版本 v1.4.7 · <a href="./pages/changelog.html">更新日志</a> · 内容核对 2026-12 · <span data-year>2026</span> · <a href="./pages/feedback.html">纠错反馈</a> · <a href="./pages/data.html">数据备份</a> · <a href="./en/index.html">EN</a></p>
       <p class="disclaimer">本站所有数值与表格均为简化教学参考，正式产品设计、测试与认证请以最新版标准原文为准。</p>
     </div>
   </footer>
@@ -283,11 +307,11 @@
     <a href="./pages/search.html">🔍<span>搜索</span></a>
 </nav>
 
-  <script src="./assets/js/theme.js?v=1.4.6"></script>
-  <script src="./assets/js/main.js?v=1.4.6"></script>
-  <script src="./assets/js/search.js?v=1.4.6"></script>
-  <script src="./assets/js/progress.js?v=1.4.6"></script>
-  <script src="./assets/js/ux.js?v=1.4.6"></script>
+  <script src="./assets/js/theme.js?v=1.4.7"></script>
+  <script src="./assets/js/main.js?v=1.4.7"></script>
+  <script src="./assets/js/search.js?v=1.4.7"></script>
+  <script src="./assets/js/progress.js?v=1.4.7"></script>
+  <script src="./assets/js/ux.js?v=1.4.7"></script>
   <script>
     (function () {
       "use strict";
@@ -346,8 +370,9 @@
     })();
   </script>
 
-  <script src="./assets/js/nav.js?v=1.4.6"></script>
-  <script src="./assets/js/breadcrumb.js?v=1.4.6"></script>
+  <script src="./assets/js/learning-resume.js?v=1.4.7"></script>
+  <script src="./assets/js/nav.js?v=1.4.7"></script>
+  <script src="./assets/js/breadcrumb.js?v=1.4.7"></script>
   <script>
     // 目录滚动高亮
     (function () {

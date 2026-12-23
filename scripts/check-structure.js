@@ -142,7 +142,7 @@ try {
   if (months.size > 1) monthProblems.push("页脚核对月份不统一: " + JSON.stringify([...months]));
   if (newestMonth && [...months][0] !== newestMonth) monthProblems.push("页脚核对 " + [...months][0] + " ≠ 最新条目月份 " + newestMonth);
   const ss = fs.readFileSync(path.join(ROOT, "assets", "js", "standard-status.js"), "utf8");
-  const ssM = ss.match(/核对 (\d{4}-\d{2})/);
+  const ssM = ss.match(/页面整理 (\d{4}-\d{2})/);
   if (ssM && newestMonth && ssM[1] !== newestMonth) monthProblems.push("standard-status.js 核对 " + ssM[1] + " ≠ " + newestMonth);
 
   // 3.5 version.json（版本探针）必须与当前版本、核对月份一致

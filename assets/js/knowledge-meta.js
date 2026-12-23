@@ -66,11 +66,11 @@ var MAIN_LINES = [
     steps: [
       { t: "定类别", d: "I 类接地 / II 类双重 / III 类 SELV", href: "knowledge-detail.html?id=productclass" },
       { t: "定绝缘", d: "基本 / 附加 / 加强 / 双重", href: "knowledge-detail.html?id=protection" },
-      { t: "查距离", d: "爬电 + 间隙（加强 = 2×）", href: "./clearance.html" },
-      { t: "定耐压", d: "基本 1500 / 加强 3000V", href: "./hipot.html" },
+      { t: "查距离", d: "分别按适用标准核对爬电与间隙", href: "./clearance.html" },
+      { t: "定耐压", d: "按产品标准、绝缘类型及试验条件确定", href: "./hipot.html" },
       { t: "测泄漏", d: "I 类对地 / II 类接触", href: "knowledge-detail.html?id=leakage" }
     ],
-    memo: "绝缘类型是总开关——它同时决定爬电、间隙、耐压三个数值。" },
+    memo: "绝缘类型是选值条件之一，还需核对工作电压、环境及产品要求。" },
   { id: "energy", emoji: "💥", title: "能量危险", color: "#ff9f0a",
     question: "能量源会不会灼伤、点燃？",
     steps: [
@@ -97,7 +97,7 @@ var MAIN_LINES = [
       { t: "对照限值", d: "绕组 / 外壳 / 结温", href: "knowledge-detail.html?id=temperature" },
       { t: "耐热验证", d: "球压 + RTI", href: "./materials.html" }
     ],
-    memo: "先搞清楚标准用 25℃ 还是 40℃ 基准，否则温升判定全错。" },
+    memo: "先核对适用标准规定的环境条件和温升限值。" },
   { id: "mechanical", emoji: "⚙️", title: "机械危险", color: "#4fb8e8",
     question: "运动、锐边、不稳会不会伤人？",
     steps: [

@@ -13,35 +13,9 @@
     return;
   }
 
-  var conceptLinks = {
-    "ip": "knowledge.html#ip",
-    "glow-wire": "knowledge.html#glowwire-detail",
-    "needle-flame": "knowledge.html#needleflame-detail",
-    "ball-pressure": "knowledge.html#ballpressure-detail",
-    "ul94": "knowledge.html#flame",
-    "ul94-5v": "knowledge.html#flame",
-    "hwi": "materials.html",
-    "hai": "materials.html",
-    "cti-test": "knowledge.html#cti",
-    "rti": "materials.html",
-    "gwit": "knowledge.html#glowwire-detail",
-    "cold": "knowledge.html#environment",
-    "dry-heat": "knowledge.html#environment",
-    "temp-cycling": "knowledge.html#environment",
-    "damp-heat-steady": "knowledge.html#environment",
-    "damp-heat-cyclic": "knowledge.html#environment",
-    "vibration-sine": "knowledge.html#environment",
-    "vibration-random": "knowledge.html#environment",
-    "shock": "knowledge.html#environment",
-    "drop": "knowledge-detail.html?id=drop",
-    "battery-drop": "knowledge-detail.html?id=drop",
-    "drop": "knowledge.html#environment",
-    "salt-mist": "knowledge.html#environment",
-    "endurance": "knowledge.html#environment",
-    "temperature-operation": "knowledge.html#environment",
-    "post-env-safety": "knowledge.html#environment",
-    "thermal-aging-rti": "knowledge.html#environment"
-  };
+  var cardId = typeof SOP_KNOWLEDGE_MAP !== "undefined" && SOP_KNOWLEDGE_MAP[sop.id];
+  var conceptLinks = {};
+  if (cardId) conceptLinks[sop.id] = "knowledge-detail.html?id=" + encodeURIComponent(cardId);
 
   function esc(s) {
     var d = document.createElement("div");
@@ -73,17 +47,11 @@
   if (conceptLinks[sop.id]) html += '<a class="btn" href="' + conceptLinks[sop.id] + '">查看概念知识卡</a>';
   html += "</div>";
 
-  html += "<h1>" + esc(sop.title) + "</h1>";
   html += table(metaRows);
   html += "<h2>目的</h2><p>" + esc(sop.purpose) + "</p>";
   html += "<h2>适用范围</h2><p>" + esc(sop.scope) + "</p>";
 
   html += '<div class="callout callout-danger"><strong>安全警告</strong><ul>' + list(sop.safety) + "</ul></div>";
-
-  if (sop.knowledgeDetail) {
-    html += "<h2>📖 详细标准知识（知识卡片库同款）</h2>";
-    html += '<div class="knowledge-detail">' + sop.knowledgeDetail + "</div>";
-  }
 
   html += "<h2>环境要求</h2><p>" + esc(sop.environment) + "</p>";
 

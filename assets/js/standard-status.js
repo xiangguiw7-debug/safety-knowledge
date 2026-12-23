@@ -71,7 +71,7 @@
     var p = document.createElement("p");
     p.className = "std-status";
     var href = "standards.html" + (id ? "#" + id : "");
-    p.innerHTML = "📌 教学参考 · 依据 " + label + " · 核对 2026-09 · <a href=\"" + href + "\">标准入口</a>";
+    p.innerHTML = "📌 教学参考 · 依据 " + label + " · 页面整理 2026-12 · <a href=\"" + href + "\">标准入口</a>";
     return p;
   }
   function findId(text) {
